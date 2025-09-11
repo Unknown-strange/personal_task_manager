@@ -7,7 +7,7 @@ type TaskInputProps = {
 const TaskInput:  React.FC<TaskInputProps> = ({addTask}) =>{
     const [title, setTitle] = useState('');
     return (
-        <div className='flex gap-2 mb-6'>
+        <div className='flex gap-2 mb-6 mt-2 flex justify-center '>
             <input 
             type="text"
             placeholder='Enter a task'

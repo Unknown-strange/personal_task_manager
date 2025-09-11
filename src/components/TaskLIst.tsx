@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import type { Task } from '../types/types';
+import Button from './Button';
 
 
 type TaskListProps ={
@@ -15,7 +16,7 @@ const TaskList: React.FC<TaskListProps> = ({tasks,toggleTask, deleteTask }) => {
             {tasks.map((task) => (
                 <div 
                 key={task.id}
-                className='flex-items-center justify-between bg-white shadow p-2 rounded mb-2'
+                className='flex-items-center  flex justify-between bg-white shadow p-2 rounded mb-2'
                 >
                     <input 
                     type="checkbox"
@@ -24,20 +25,19 @@ const TaskList: React.FC<TaskListProps> = ({tasks,toggleTask, deleteTask }) => {
                     />
 
                     {/* Title */}
-                    <span className={ task.completed ? 'line-through text-gray-500': '' }>
+                    <span className={ task.completed ? 'line-through text-gray-500 mt-50': '' }>
                         {task.title}
-                        
                     </span>
 
                     {/* Delete button for task */}
-                    <button
+                    <Button
                         onClick={() =>{
                             deleteTask(task.id)
                         }}
                         className='text-red-500 ml-2'
                     >
                         Delete
-                    </button>
+                    </Button>
                 </div>
             ))}
         </div>
