@@ -10,8 +10,10 @@ const TaskInput:  React.FC<TaskInputProps> = ({addTask}) =>{
         <div className='flex gap-2 mb-6'>
             <input 
             type="text"
-            placeholder='Enter a task '
+            placeholder='Enter a task'
+            value={title}
             className='border rounded px-3 w-64'
+            onChange={(e) => setTitle(e.target.value)}
             onKeyDown={(e) =>{
                 if (e.key === 'Enter' && title.trim() !== ''){
                     addTask(title);
